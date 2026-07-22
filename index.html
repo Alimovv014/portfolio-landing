@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdumalik — Header + Hero (учебная вёрстка)</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #950adb;
+    color: #ffffff;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .logo {
+    font-weight: bold;
+    font-size: 20px;
+  }
+
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+  }
+
+  nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .signup-btn {
+    background: transparent;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    padding: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+  }
+
+  .hero-text {
+    flex: 1;
+    min-width: 280px;
+  }
+
+  .hero-text h1 {
+    font-size: 40px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  .hero-text p {
+    font-size: 15px;
+    opacity: 0.85;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    max-width: 420px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+  }
+
+  .btn-primary {
+    background: #ffffff;
+    color: #000000;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    padding: 12px 28px;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .hero-image {
+    flex: 1;
+    min-width: 280px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 13px;
+  }
+
+  /* ===== TRUSTED BY ===== */
+  .trusted {
+    text-align: center;
+    padding: 20px 20px 60px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .trusted p {
+    font-size: 12px;
+    opacity: 0.6;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .trusted-logos {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    opacity: 0.7;
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  /* ===== FEATURE CARDS ===== */
+  .features {
+    display: flex;
+    gap: 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 60px 80px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .feature-card {
+    flex: 1;
+    min-width: 240px;
+    max-width: 320px;
+    text-align: center;
+  }
+
+  .feature-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 22px;
+  }
+
+  .feature-card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+
+  .feature-card p {
+    font-size: 13px;
+    opacity: 0.75;
+    line-height: 1.6;
+  }
+
+  /* ===== SHOWCASE (text + phone image) ===== */
+  .showcase {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 60px 80px;
+    flex-wrap: wrap;
+  }
+
+  .showcase.reverse {
+    flex-direction: row-reverse;
+  }
+
+  .showcase-text {
+    flex: 1;
+    min-width: 260px;
+  }
+
+  .showcase-text h3 {
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+
+  .showcase-text ul {
+    list-style: none;
+    margin-bottom: 16px;
+  }
+
+  .showcase-text li {
+    font-size: 14px;
+    opacity: 0.85;
+    margin-bottom: 10px;
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .showcase-text li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+  }
+
+  .showcase-text a {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  .showcase-image {
+    flex: 1;
+    min-width: 220px;
+    height: 220px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 13px;
+    text-align: center;
+    padding: 20px;
+  }
+
+  /* ===== STATS ===== */
+  .stats {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 40px;
+  }
+
+  .stats h2 {
+    font-size: 26px;
+    margin-bottom: 40px;
+  }
+
+  .stats-grid {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    min-width: 100px;
+  }
+
+  .stat-item .num {
+    font-size: 32px;
+    font-weight: bold;
+    display: block;
+  }
+
+  .stat-item .label {
+    font-size: 12px;
+    opacity: 0.7;
+  }
+
+  /* ===== FAQ ===== */
+  .faq {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px 40px 100px;
+  }
+
+  .faq h2 {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 32px;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 18px 0;
+  }
+
+  .faq-item h4 {
+    font-size: 15px;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+
+  .faq-item p {
+    font-size: 13px;
+    opacity: 0.75;
+    margin-top: 10px;
+    line-height: 1.6;
+  }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 768px) {
+    header {
+      flex-direction: column;
+      gap: 16px;
+      padding: 20px;
+    }
+
+    nav ul {
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .hero-text p {
+      max-width: 100%;
+    }
+
+    .hero-buttons {
+      justify-content: center;
+    }
+
+    .trusted-logos {
+      gap: 20px;
+    }
+
+    .features {
+      padding: 20px 20px 60px;
+    }
+
+    .showcase,
+    .showcase.reverse {
+      flex-direction: column;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .showcase-text li {
+      text-align: left;
+    }
+
+    .stats-grid {
+      gap: 30px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Abdumalik</div>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="signup-btn">Signup</button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Создаю сайты быстро и аккуратно</h1>
+      <p>Верстаю сайты по готовым макетам, адаптирую под мобильные устройства, дорабатываю существующие проекты.</p>
+      <div class="hero-buttons">
+        <button class="btn-primary">Заказать сайт</button>
+        <button class="btn-secondary">Посмотреть примеры</button>
+      </div>
+    </div>
+    <div class="hero-image">
+      [ здесь была бы иллюстрация / скриншот продукта ]
+    </div>
+  </section>
+
+  <section class="trusted">
+    <p>Trusted by world leading companies</p>
+    <div class="trusted-logos">
+      <span>Interfront</span>
+      <span>BeautyBox</span>
+      <span>Coolibrary</span>
+      <span>Fast Bunnies</span>
+      <span>SpaceCube</span>
+      <span>Yoga Baby</span>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3>Быстро и качественно</h3>
+      <p>Соблюдаю сроки и делаю аккуратный, чистый код без лишних правок.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💎</div>
+      <h3>Быстро и качественно</h3>
+      <p>Соблюдаю сроки и делаю аккуратный, чистый код без лишних правок.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <h3>Быстро и качественно</h3>
+      <p>Соблюдаю сроки и делаю аккуратный, чистый код без лишних правок.</p>
+    </div>
+  </section>
+
+  <section class="showcase">
+    <div class="showcase-text">
+      <h3>Адаптирую сайт под любой экран</h3>
+      <ul>
+        <li>Работает одинаково хорошо на телефоне и компьютере</li>
+        <li>Быстрая загрузка страницы</li>
+        <li>Чистая структура кода</li>
+      </ul>
+      <a href="#">Read more →</a>
+    </div>
+    <div class="showcase-image">[ иллюстрация телефона / скриншот приложения ]</div>
+  </section>
+
+  <section class="showcase reverse">
+    <div class="showcase-text">
+      <h3>Адаптирую сайт под любой экран</h3>
+      <ul>
+        <li>Работает одинаково хорошо на телефоне и компьютере</li>
+        <li>Быстрая загрузка страницы</li>
+      </ul>
+      <a href="#">Read more →</a>
+    </div>
+    <div class="showcase-image">[ иллюстрация телефона / скриншот приложения ]</div>
+  </section>
+
+  <section class="stats">
+    <h2>Готов взяться за твой проект уже сегодня</h2>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="num">0</span>
+        <span class="label">Без ограничений по правкам</span>
+      </div>
+      <div class="stat-item">
+        <span class="num">19</span>
+        <span class="label">Выполненных заказов</span>
+      </div>
+      <div class="stat-item">
+        <span class="num">29</span>
+        <span class="label">Разработанных компонентов</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Frequently asked questions</h2>
+    <div class="faq-item">
+      <h4>Сколько стоит вёрстка сайта? <span>+</span></h4>
+      <p>Цена зависит от сложности макета и количества страниц — обсуждаем индивидуально.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Сколько времени занимает работа над сайтом? <span>+</span></h4>
+      <p>Обычно 2-5 дней в зависимости от сложности макета — точные сроки обсуждаем до начала работы.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Можно ли внести правки после сдачи проекта? <span>+</span></h4>
+      <p>Да, небольшие правки после сдачи бесплатны в течение нескольких дней — крупные доработки обсуждаются отдельно.</p>
+    </div>
+  </section>
+
+</body>
+</html>
